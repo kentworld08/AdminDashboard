@@ -1,8 +1,9 @@
 import React from "react";
 import Styles from "./sidebar.module.css";
-import { menuItems } from "@/data/menuItems";
+import { menuItems } from "@/ui/dashboard/sidebar/data/menuItems";
 import MenuLink from "./menuLink/menuLink";
 import Image from "next/image";
+import { MdLogout } from "react-icons/md";
 
 const Sidebar = () => {
   return (
@@ -30,6 +31,10 @@ const Sidebar = () => {
           </li>
         ))}
       </ul>
+      <button className={Styles.logout}>
+        <MdLogout />
+        Logout
+      </button>
     </div>
   );
 };
