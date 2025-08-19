@@ -3,8 +3,11 @@ import Image from "next/image";
 import styles from "./users.module.css";
 import Link from "next/link";
 import Pagination from "../pagination/pagination";
+import FetchUsers from "@/app/lib/data";
 
-const Users = () => {
+const Users = async () => {
+  const users = await FetchUsers();
+
   return (
     <>
       <table className={styles.table}>
@@ -19,66 +22,42 @@ const Users = () => {
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>
-              <div className={styles.user}>
-                <Image
-                  src="/noavatar.png"
-                  alt="User Image"
-                  width={40}
-                  height={40}
-                  className={styles.userImage}
-                />
-                Jonathan Adebo
-              </div>
-            </td>
-            <td>Jonathanadebo088@gmail.com</td>
-            <td>13.01.2025</td>
-            <td>Admin</td>
-            <td>Active</td>
-            <td>
-              <div className={styles.buttons}>
-                <Link href="/">
-                  <button className={`${styles.button} ${styles.view}`}>
-                    View
+          {users.map((user) => (
+            <tr key={user.id}>
+              <td>
+                <div className={styles.user}>
+                  <Image
+                    src={user.img || "/noavatar.png"}
+                    alt="User Image"
+                    width={40}
+                    height={40}
+                    className={styles.userImage}
+                  />
+                  {user.username}
+                </div>
+              </td>
+              <td>{user.email}</td>
+              <td>
+                {user.createdAt
+                  ? new Date(user.createdAt).toLocaleString().slice(0, 9)
+                  : "Not Available"}
+              </td>
+              <td>{user.isAdmin ? "Admin" : "Client"}</td>
+              <td>{user.isActive ? "Active" : "Passive"}</td>
+              <td>
+                <div className={styles.buttons}>
+                  <Link href={`/dashboard/users/${user.id}`}>
+                    <button className={`${styles.button} ${styles.view}`}>
+                      View
+                    </button>
+                  </Link>
+                  <button className={`${styles.button} ${styles.delete}`}>
+                    Delete
                   </button>
-                </Link>
-                <button className={`${styles.button} ${styles.delete}`}>
-                  Delete
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <div className={styles.user}>
-                <Image
-                  src="/noavatar.png"
-                  alt="User Image"
-                  width={40}
-                  height={40}
-                  className={styles.userImage}
-                />
-                Rose Adebo
-              </div>
-            </td>
-            <td>Roseadebo@gmail.com</td>
-            <td>13.01.2025</td>
-            <td>User</td>
-            <td>Active</td>
-            <td>
-              <div className={styles.buttons}>
-                <Link href={`/dashboard/users/id`}>
-                  <button className={`${styles.button} ${styles.view}`}>
-                    View
-                  </button>
-                </Link>
-                <button className={`${styles.button} ${styles.delete}`}>
-                  Delete
-                </button>
-              </div>
-            </td>
-          </tr>
+                </div>
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
       <Pagination />

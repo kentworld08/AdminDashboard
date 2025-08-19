@@ -1,14 +1,17 @@
 import Image from "next/image";
 import styles from "./singleUser.module.css";
+import FetchUsers from "@/app/lib/data";
 
-const SingleUser = ({ id }) => {
+const SingleUser = async ({ id }) => {
+  const users = await FetchUsers();
+  const user = users.find((user) => user.id === id);
   return (
     <>
       <div className={styles.infoContainer}>
         <div className={styles.imgContainer}>
-          <Image src="/noavatar.png" alt="user image" fill />
+          <Image src={user.img || "/noavatar.png"} alt={user.username} fill />
         </div>
-        Jonathan Adebo
+        {user.username}
       </div>
       <div className={styles.formContainer}>
         <form action="" className={styles.form}>
